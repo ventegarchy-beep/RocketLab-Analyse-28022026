@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rocket Lab — Analyse 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060509;--surface:#0c0b14;--surface2:#111025;--border:#1c1a35;--accent:#e879f9;--green:#34d399;--blue:#60a5fa;--warn:#fbbf24;--danger:#f87171;--orange:#fb923c;--text:#c4c2e0;--heading:#f0eeff;--muted:#403d68}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Exo 2',sans-serif;font-size:14.5px;line-height:1.7;padding:28px 18px 60px}
+.wrap{max-width:900px;margin:0 auto}
+.hero{background:linear-gradient(135deg,#0c0b14,#0f0b1e);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:14px;padding:26px 28px 22px;margin-bottom:24px;position:relative;overflow:hidden}
+.hero::before{content:'🚀';position:absolute;right:28px;top:50%;transform:translateY(-50%);font-size:80px;opacity:.06;pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(232,121,249,.1);border:1px solid rgba(232,121,249,.28);border-radius:20px;padding:4px 14px;font-size:11px;font-weight:700;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:23px;font-weight:900;color:var(--heading);line-height:1.25;margin-bottom:10px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}
+.alert{border-radius:12px;padding:18px 20px;margin-bottom:14px}
+.ag{background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.28)}
+.ag .at{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:8px}
+.ag p{color:#a7f3d0;font-size:13.5px;margin-bottom:6px}
+.ao{background:rgba(251,146,60,.07);border:1px solid rgba(251,146,60,.28)}
+.ao .at{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+.ao p{color:#fed7aa;font-size:13.5px;margin-bottom:6px}
+.alert p:last-child{margin-bottom:0}
+strong{color:var(--heading);font-weight:600}
+.slbl{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.slbl::after{content:'';flex:1;height:1px;background:var(--border)}
+.kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:10px;margin-bottom:28px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.kl{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+.kv{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:600;color:var(--heading);margin-bottom:3px}
+.kd{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700}
+.kd.up{color:var(--green)}.kd.blue{color:var(--blue)}.kd.warn{color:var(--warn)}.kd.red{color:var(--danger)}.kd.ora{color:var(--orange)}
+.ks{font-size:10.5px;color:var(--muted);margin-top:2px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px;margin-bottom:12px}
+.card h3{font-size:14.5px;font-weight:700;color:var(--heading);margin-bottom:11px;display:flex;align-items:center;gap:9px}
+.card h3 .ic{width:26px;height:26px;border-radius:6px;background:rgba(232,121,249,.12);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.card p{color:#8b8bb8;margin-bottom:9px;font-size:14px}
+.card p:last-child{margin-bottom:0}
+.hl{color:var(--green);font-weight:600}.hlb{color:var(--blue);font-weight:600}.hlw{color:var(--warn);font-weight:600}.hlr{color:var(--danger);font-weight:600}.hlp{color:var(--accent);font-weight:600}.hlo{color:var(--orange);font-weight:600}
+.dt{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+.dt th{text-align:left;padding:8px 10px;background:var(--surface2);color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:1px;font-weight:600}
+.dt td{padding:8px 10px;border-bottom:1px solid var(--border);color:#8b8bb8}
+.dt tr:last-child td{border-bottom:none}
+.dt td:first-child{color:var(--heading);font-weight:600}
+.dt td.g{color:var(--green);font-family:'JetBrains Mono',monospace;font-weight:700}
+.dt td.b{color:var(--blue);font-family:'JetBrains Mono',monospace;font-weight:700}
+.dt td.w{color:var(--warn);font-family:'JetBrains Mono',monospace;font-weight:700}
+.dt td.o{color:var(--orange);font-family:'JetBrains Mono',monospace;font-weight:700}
+.dt td.r{color:var(--danger);font-family:'JetBrains Mono',monospace;font-weight:700}
+.ul{list-style:none;padding:0}
+.ul li{padding:4px 0 4px 20px;position:relative;color:#8b8bb8;font-size:14px}
+.ul li::before{content:'→';position:absolute;left:0;color:var(--green);font-weight:700}
+.ul li.risk::before{content:'⚠';color:var(--danger);font-size:11px;top:6px}
+.ul li.neu::before{content:'◆';color:var(--blue);font-size:9px;top:7px}
+.frow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border)}
+.frow:last-child{border-bottom:none}
+.flvl{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);width:60px}
+.fprice{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:600;color:var(--heading);width:72px}
+.fbar{flex:1;height:4px;background:var(--surface2);border-radius:2px;overflow:hidden}
+.fbar-fill{height:100%;border-radius:2px}
+.ftag{width:120px;text-align:right}
+.tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.tg{background:rgba(52,211,153,.12);color:var(--green)}
+.tb{background:rgba(96,165,250,.12);color:var(--blue)}
+.tw{background:rgba(251,191,36,.12);color:var(--warn)}
+.tr{background:rgba(248,113,113,.12);color:var(--danger)}
+.tp{background:rgba(232,121,249,.12);color:var(--accent)}
+.to{background:rgba(251,146,60,.12);color:var(--orange)}
+.tl{position:relative;padding-left:20px}
+.tl::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--border)}
+.tli{position:relative;padding-bottom:16px}
+.tli:last-child{padding-bottom:0}
+.tld{position:absolute;left:-18px;top:5px;width:10px;height:10px;border-radius:50%;border:2px solid var(--accent);background:var(--bg)}
+.tld.g{border-color:var(--green)}.tld.w{border-color:var(--warn)}.tld.b{border-color:var(--blue)}
+.tldate{font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--accent);font-weight:600;margin-bottom:2px}
+.tllbl{font-size:13.5px;color:var(--heading);font-weight:600}
+.tldesc{font-size:12.5px;color:var(--muted);margin-top:2px}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+@media(max-width:600px){.pg{grid-template-columns:1fr}}
+.pc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px}
+.pc .hz{font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+.pc h4{font-size:13px;color:var(--heading);margin-bottom:6px}
+.pc ul{list-style:none;padding:0}
+.pc ul li{font-size:12.5px;color:var(--muted);padding:3px 0 3px 12px;position:relative}
+.pc ul li::before{content:'·';position:absolute;left:0;font-weight:900;font-size:16px;top:-1px}
+.verdict{background:linear-gradient(135deg,rgba(232,121,249,.05),rgba(52,211,153,.04));border:1px solid rgba(232,121,249,.2);border-radius:12px;padding:22px}
+.verdict .vt{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.verdict p{color:#8b8bb8;margin-bottom:9px;font-size:14px}
+.verdict p:last-child{margin-bottom:0}
+.verdict .conclu{font-size:14.5px;font-weight:600;color:var(--heading);border-top:1px solid var(--border);padding-top:13px;margin-top:13px}
+.gap{height:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+  <div class="hero-badge">🚀 Analyse Forum · RKLB · NASDAQ · New Space</div>
+  <h1>Rocket Lab — Analyse Fondamentale &amp; Technique<br>+ Perspectives CT / MT / LT</h1>
+  <div class="hero-meta">
+    <span>📅 28 février 2026</span>
+    <span>💵 Cours ~69,10 $ (-4,89%)</span>
+    <span>🛰️ Lancement · Satellites · Neutron</span>
+    <span>⚠️ NPC — pas un conseil en investissement</span>
+  </div>
+</div>
+
+<div class="alert ag">
+  <div class="at">🏆 Résultats Q4 &amp; FY 2025 — records sur toute la ligne (26/02/2026)</div>
+  <p><strong>602 M$ de CA annuel (+38% YoY) — 180 M$ au Q4 (+36% YoY) — backlog à 1,85 Md$ (+73% YoY)</strong> — 21 lancements avec 100% de succès — contrat SDA de 816 M$ (plus grand contrat de l'histoire). Guidance Q1 2026 : 185-200 M$ vs consensus 178 M$.</p>
+  <p>Peter Beck : <em style="color:#6ee7b7">"Electron est la seule fusée dédiée en dehors de SpaceX qui offre un accès à l'orbite de façon fiable et à haute cadence pour les smallsats."</em></p>
+</div>
+
+<div class="alert ao">
+  <div class="at">⚠️ Neutron — retard Q4 2026 après rupture du réservoir stage 1</div>
+  <p>Lors d'un test hydrostatique, le réservoir du 1er étage a cédé à cause d'un défaut de fabrication manuel d'un sous-traitant. Pivot vers <strong>placement automatique de fibres (AFP)</strong> + modifications mineures. Premier lancement repoussé à <strong>Q4 2026</strong>. Bonne nouvelle : le CFO indique que <strong>Q1 2026 marque le pic des dépenses R&amp;D Neutron</strong> — allégement progressif du cash-burn ensuite.</p>
+</div>
+
+<div class="slbl">Chiffres clés — Q4 &amp; FY 2025</div>
+<div class="kg">
+  <div class="kpi"><div class="kl">CA FY 2025</div><div class="kv">602 M$</div><div class="kd up">▲ +38% YoY</div><div class="ks">record historique absolu</div></div>
+  <div class="kpi"><div class="kl">CA Q4 2025</div><div class="kv">180 M$</div><div class="kd up">▲ +36% YoY · +16% QoQ</div><div class="ks">haut de fourchette guidée</div></div>
+  <div class="kpi"><div class="kl">Backlog</div><div class="kv">1,85 Md$</div><div class="kd up">▲ +73% YoY</div><div class="ks">37% convertible sous 12 mois</div></div>
+  <div class="kpi"><div class="kl">Marge brute Q4</div><div class="kv">38% GAAP</div><div class="kd blue">44% non-GAAP</div><div class="ks">+100 bps et +240 bps séquentiel</div></div>
+  <div class="kpi"><div class="kl">Guidance Q1 2026</div><div class="kv">185-200 M$</div><div class="kd up">▲ vs consensus 178 M$</div><div class="ks">EBITDA ajusté -21 à -27 M$</div></div>
+  <div class="kpi"><div class="kl">Lancements 2025</div><div class="kv">21</div><div class="kd up">100% succès ✓</div><div class="ks">nouveau record annuel</div></div>
+</div>
+
+<div class="gap"></div>
+<div class="slbl">Présentation — qui est Rocket Lab ?</div>
+<div class="card">
+  <h3><span class="ic">🛸</span> Le seul concurrent crédible de SpaceX dans le New Space</h3>
+  <p>Fondée en 2006 par Sir Peter Beck, <strong>Rocket Lab est la seule société à offrir un accès à l'orbite fiable et à haute cadence en dehors de SpaceX</strong>. La société opère sur deux segments complémentaires qui se renforcent mutuellement :</p>
+  <table class="dt">
+    <tr><th>Segment</th><th>Produit / Service</th><th>Position</th></tr>
+    <tr><td>Launch Services</td><td style="color:#8b8bb8;font-size:12px">Electron (smallsat) + HASTE (hypersonique)</td><td class="g">Leader mondial small launch ✓</td></tr>
+    <tr><td>Space Systems</td><td style="color:#8b8bb8;font-size:12px">Satellites, composants, plateformes Photon</td><td class="b">Prime contractor croissant ✓</td></tr>
+    <tr><td>Neutron (futur)</td><td style="color:#8b8bb8;font-size:12px">Lanceur moyen réutilisable — 8T LEO</td><td class="o">En développement — Q4 2026</td></tr>
+  </table>
+  <p style="margin-top:8px">La grande force de Rocket Lab est sa <strong>verticalisation extrême</strong> : conception, fabrication de composants (propulsion, panneaux solaires, optiques…), intégration satellite et lancement — tout en interne. Ce modèle gagne face aux legacy aerospace (Lockheed, Northrop) sur le prix, la cadence et la flexibilité.</p>
+</div>
+
+<div class="gap"></div>
+<div class="slbl">Analyse fondamentale</div>
+
+<div class="card">
+  <h3><span class="ic">💰</span> Contrat SDA 816 M$ — Rocket Lab devient prime de défense</h3>
+  <p>Le <strong>contrat de 816 M$ de la Space Development Agency</strong> pour 18 satellites de surveillance de missiles est le plus grand de l'histoire de Rocket Lab. Il cimente son statut de <span class="hl">prime contractor de défense</span> — un statut historiquement réservé à Lockheed Martin, Northrop Grumman, L3Harris.</p>
+  <ul class="ul" style="margin-top:10px">
+    <li>37% du backlog 1,85 Md$ = ~685 M$ convertibles en revenus sous 12 mois</li>
+    <li class="neu">Golden Dome (défense antimissile) = pipeline additionnel via HASTE</li>
+    <li class="neu">Mission ESCAPADE pour la NASA vers Mars livrée — preuve de capacité interplanétaire</li>
+    <li class="neu">+30 nouveaux contrats de lancement signés en 2025 (BlackSky ×17, défense nationale…)</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3><span class="ic">🏗️</span> Acquisitions — verticalisation accélérée</h3>
+  <table class="dt">
+    <tr><th>Acquisition</th><th>Apport stratégique</th><th>Date</th></tr>
+    <tr><td>GEOST</td><td style="color:#8b8bb8;font-size:12px">Entrée dans les capteurs optiques et charges utiles</td><td class="b">2025</td></tr>
+    <tr><td>Optical Support Inc.</td><td style="color:#8b8bb8;font-size:12px">Instruments électro-optiques précis (Tucson AZ)</td><td class="g">Q1 2026 ✓</td></tr>
+    <tr><td>Precision Components Ltd</td><td style="color:#8b8bb8;font-size:12px">Usinage précision NZ — support launch + space systems</td><td class="g">28/02/2026 ✓</td></tr>
+    <tr><td>Mynaric (en attente)</td><td style="color:#8b8bb8;font-size:12px">Communications laser (LaserCom) inter-satellites</td><td class="o">Révision régl. allemande ⏳</td></tr>
+  </table>
+  <p style="margin-top:8px">Peter Beck sur les optiques : <span class="hlp">"l'élément le plus coûteux et à plus long délai"</span> dans les satellites haute performance. Internaliser cette compétence améliore coût, délai et innovation — avantage compétitif durable et difficile à répliquer.</p>
+</div>
+
+<div class="card">
+  <h3><span class="ic">🚀</span> Neutron — retard géré, catalyseur LT intact</h3>
+  <p>Le retard a une cause précise et une solution technique claire : passage à l'<strong>AFP (automated fiber placement)</strong> éliminant le défaut humain. Le réservoir suivant est déjà en production sur la machine AFP. Beck est catégorique : <span class="hl">fiabilité > calendrier</span>.</p>
+  <p><strong>Ce qui est positif dans ce retard :</strong> le CFO indique que Q1 2026 est le <span class="hlb">pic absolu des dépenses R&amp;D Neutron</span>. À partir de H2 2026, les dépenses basculent vers la production de l'inventaire du vol 2 — réduction structurelle du cash-burn. Un premier lancement réussi de Neutron ferait de Rocket Lab le seul opérateur mondial avec small + medium launch réutilisable hors SpaceX.</p>
+  <ul class="ul">
+    <li>Stage 2 qualifié et en intégration finale — seul le stage 1 posait problème</li>
+    <li>Fairing "Hungry Hippo", structure de poussée et interstage déjà qualifiés</li>
+    <li class="risk">Cash-burn élevé jusqu'au premier lancement Neutron — dilution ATM continue</li>
+  </ul>
+</div>
+
+<div class="gap"></div>
+<div class="slbl">Calendrier — jalons clés 2026</div>
+<div class="card">
+  <h3><span class="ic">📌</span> Roadmap opérationnelle &amp; financière</h3>
+  <div class="tl">
+    <div class="tli">
+      <div class="tld g"></div>
+      <div class="tldate">26 FÉV. 2026 ✅</div>
+      <div class="tllbl">Résultats FY 2025 — records absolus <span class="tag tg">PUBLIÉ</span></div>
+      <div class="tldesc">602 M$ (+38%), backlog 1,85 Md$ (+73%), 21 lancements 100% succès, contrat SDA 816 M$.</div>
+    </div>
+    <div class="tli">
+      <div class="tld g"></div>
+      <div class="tldate">28 FÉV. 2026 ✅</div>
+      <div class="tllbl">Acquisition Precision Components Ltd — usinage NZ <span class="tag tg">SIGNÉ</span></div>
+      <div class="tldesc">Renforcement capacité d'usinage pour launch + space systems. Clôture officielle le jour même.</div>
+    </div>
+    <div class="tli">
+      <div class="tld w"></div>
+      <div class="tldate">Q1 2026 — PIC</div>
+      <div class="tllbl">Pic des dépenses R&amp;D Neutron <span class="tag tw">PIVOT CASH-BURN</span></div>
+      <div class="tldesc">Après Q1, dépenses basculent vers inventaire vol 2. EBITDA guidé -21 à -27 M$ sur Q1.</div>
+    </div>
+    <div class="tli">
+      <div class="tld b"></div>
+      <div class="tldate">Q2 2026</div>
+      <div class="tllbl">Résultats Q1 2026 (185-200 M$) <span class="tag tb">PROCHAIN RDV</span></div>
+      <div class="tldesc">Premier test de la guidance ambitieuse. Suivi Mynaric (autorisation réglementaire allemande).</div>
+    </div>
+    <div class="tli">
+      <div class="tld"></div>
+      <div class="tldate">Q4 2026</div>
+      <div class="tllbl">Premier lancement Neutron <span class="tag tp">CATALYSEUR MAJEUR</span></div>
+      <div class="tldesc">Si réussi : 2ème opérateur small + medium launch réutilisable hors SpaceX. Re-rating haussier attendu.</div>
+    </div>
+  </div>
+</div>
+
+<div class="gap"></div>
+<div class="slbl">Analyse technique — Graphique 1 semaine</div>
+<div class="card">
+  <h3><span class="ic">📈</span> Fibonacci extension depuis 37,68 $ · RSI 54,11 · MACD +2,07</h3>
+  <p>Extension haussière depuis <strong>37,68 $ (base 0%)</strong>. Le cours à <span class="hlw">69,10 $</span> consolide depuis le pic à ~96 $ et teste la zone entre le 38,2% et le 50% de Fibonacci — un support structurel solide.</p>
+
+  <div style="margin:14px 0">
+    <div class="frow"><div class="flvl">0% base</div><div class="fprice" style="color:var(--muted)">37,68 $</div><div class="fbar"><div class="fbar-fill" style="width:5%;background:#2a2a45"></div></div><span class="ftag"><span class="tag" style="background:rgba(64,64,100,.3);color:#6b7280">plancher</span></span></div>
+    <div class="frow"><div class="flvl">23,6%</div><div class="fprice">54,05 $</div><div class="fbar"><div class="fbar-fill" style="width:25%;background:#475569"></div></div><span class="ftag"><span class="tag" style="background:rgba(71,85,105,.2);color:#64748b">S3</span></span></div>
+    <div class="frow"><div class="flvl">38,2%</div><div class="fprice">64,17 $</div><div class="fbar"><div class="fbar-fill" style="width:42%;background:var(--blue)"></div></div><span class="ftag"><span class="tag tb">S2 solide</span></span></div>
+    <div class="frow" style="background:rgba(232,121,249,.04);border-radius:6px;padding:7px 4px"><div class="flvl" style="color:var(--accent)">COURS</div><div class="fprice" style="color:var(--accent)">69,10 $</div><div class="fbar"><div class="fbar-fill" style="width:52%;background:var(--accent)"></div></div><span class="ftag"><span class="tag tp">cours actuel</span></span></div>
+    <div class="frow"><div class="flvl">50%</div><div class="fprice">72,36 $</div><div class="fbar"><div class="fbar-fill" style="width:57%;background:var(--warn)"></div></div><span class="ftag"><span class="tag tw">R1</span></span></div>
+    <div class="frow"><div class="flvl">61,8%</div><div class="fprice">80,54 $</div><div class="fbar"><div class="fbar-fill" style="width:70%;background:var(--orange)"></div></div><span class="ftag"><span class="tag to">R2</span></span></div>
+    <div class="frow"><div class="flvl">100%</div><div class="fprice">107,03 $</div><div class="fbar"><div class="fbar-fill" style="width:100%;background:var(--green)"></div></div><span class="ftag"><span class="tag tg">R3 extension</span></span></div>
+  </div>
+
+  <div style="background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.25);border-radius:8px;padding:14px 16px;margin:12px 0">
+    <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:8px">✅ Signal technique neutre-positif — RSI hebdo 54,11 · MACD +2,07</div>
+    <p style="color:#a7f3d0;margin-bottom:6px;font-size:13.5px">Le RSI (14) hebdomadaire à <strong style="color:#d1fae5">54,11</strong> est en zone <strong style="color:#d1fae5">neutre haussière</strong> — loin de toute surchauffe. Le MACD Zéro Lag à <strong style="color:#d1fae5">+2,07</strong> reste positif, confirmant que la tendance de fond reste haussière malgré la correction.</p>
+    <p style="color:#a7f3d0;margin-bottom:0;font-size:13.5px">La baisse de -4,89% est une <strong style="color:#d1fae5">consolidation post-résultats normale</strong> — "sell on news" typique sur une valeur qui avait beaucoup anticipé. Le cours teste la zone 64-72 $ qui constitue un support Fibonacci solide (38,2%-50%).</p>
+  </div>
+
+  <p>Tenir le support <strong>64,17 $ (Fibo 38,2%)</strong> est crucial. Si ce niveau tient, le rebond naturel vise <span class="hlw">72,36 $ (50%)</span> puis <span class="hlo">80,54 $ (61,8%)</span>. Si la zone cède, le prochain palier est à <span class="hlb">54,05 $ (23,6%)</span> — zone d'accumulation long terme intéressante.</p>
+</div>
+
+<div class="gap"></div>
+<div class="slbl">Perspectives CT / MT / LT</div>
+<div class="pg">
+  <div class="pc">
+    <div class="hz" style="color:var(--orange)">🕐 CT · 0-3 mois</div>
+    <h4>Catalyseurs</h4>
+    <ul>
+      <li>Résolution Mynaric (autorité all.)</li>
+      <li>Cadence Electron 2026 (+20% vs 2025)</li>
+      <li>Q1 résultats (185-200 M$)</li>
+      <li>Missions HASTE / Golden Dome</li>
+    </ul>
+    <h4 style="margin-top:10px;color:var(--warn)">Risques CT</h4>
+    <ul>
+      <li>Cash-burn élevé dev Neutron</li>
+      <li>"Sell on news" persistant</li>
+      <li>Pression marge brute (mix space systems)</li>
+      <li>Retard payloads clients (cadence Electron)</li>
+    </ul>
+  </div>
+  <div class="pc">
+    <div class="hz" style="color:var(--green)">📅 MT · 3-12 mois</div>
+    <h4>Moteurs</h4>
+    <ul>
+      <li>Pic R&amp;D Neutron dépassé → allégement cash-burn</li>
+      <li>Conversion 37% backlog (685 M$+) en revenus</li>
+      <li>Golden Dome : missions hypersoniques HASTE</li>
+      <li>Intégration optiques (GEOST + OSI + PCL)</li>
+      <li>Nouvelles acquisitions potentielles</li>
+    </ul>
+    <h4 style="margin-top:10px;color:var(--warn)">Risques MT</h4>
+    <ul>
+      <li>Autre incident Neutron repoussant &gt;2027</li>
+      <li>Érosion marge brute mix space systems</li>
+      <li>Levées ATM — dilution continue</li>
+    </ul>
+  </div>
+  <div class="pc">
+    <div class="hz" style="color:var(--accent)">🔭 LT · 12 mois+</div>
+    <h4>Thèse haussière</h4>
+    <ul>
+      <li>Neutron réussi → 2ème opérateur mondial small+medium launch</li>
+      <li>End-to-end : pièce → satellite → orbite</li>
+      <li>Sovereign launch pour pays non-US</li>
+      <li>Backlog défense pluriannuel (SDA, DoD)</li>
+      <li>LaserCom (Mynaric) = next frontier</li>
+    </ul>
+    <h4 style="margin-top:10px;color:var(--danger)">Risques LT</h4>
+    <ul>
+      <li>SpaceX Starship concurrence certains marchés</li>
+      <li>Échec Neutron = perte crédibilité</li>
+      <li>Dilution cumulative ATM</li>
+      <li>Dépendance défense US (risque politique)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="gap"></div>
+<div class="slbl">Mon avis personnel</div>
+<div class="verdict">
+  <div class="vt">💬 Verdict</div>
+  <p>Rocket Lab est <strong>le "pure play" New Space le plus crédible en dehors de SpaceX</strong>. Contrairement à la plupart des SPAC de l'espace qui n'ont livré que des promesses, Rocket Lab livre : 21 lancements réussis, 602 M$ de CA, 1,85 Md$ de backlog, et des contrats de défense prime que seuls Lockheed et Northrop obtenaient avant eux.</p>
+  <p>Ce qui me paraît sous-estimé par le marché :</p>
+  <ul class="ul" style="margin:8px 0">
+    <li>Le <span class="hl">contrat SDA 816 M$</span> change la nature de la société — Rocket Lab est désormais un prime de défense, pas seulement un lanceur</li>
+    <li>La <span class="hlb">verticalisation extrême</span> (GEOST, OSI, PCL, Mynaric en attente) crée un fossé compétitif difficile à répliquer en quelques années</li>
+    <li>Le retard Neutron est <span class="hlp">géré sérieusement</span> : cause identifiée, solution en production, Q1 = pic cash-burn</li>
+    <li>La demande <span class="hlo">souveraine internationale</span> — pays qui veulent accéder à l'espace indépendamment des US — est un marché que Rocket Lab adresse mieux que SpaceX</li>
+  </ul>
+  <p><strong>Le vrai risque à court terme :</strong> la dilution continue via les programmes ATM. En 2025, 1,146 Md$ ont été levés via equity au marché — un flux de dilution structurel que les actionnaires doivent accepter tant que Neutron n'est pas autonome financièrement.</p>
+  <div class="conclu">
+    🎯 En résumé : <strong>conviction long terme solide, patience requise à CT.</strong> RSI 54 + MACD positif = consolidation saine, pas de capitulation. <span style="color:var(--warn);font-weight:600">Support clé : 64,17 $ (Fibo 38,2%). Zone accumulation LT : 54 $. Objectifs MT : 72 $ → 80,54 $. Catalyseur majeur : premier lancement Neutron Q4 2026.</span>
+  </div>
+</div>
+
+<div style="margin-top:20px;padding:12px;background:var(--surface);border-radius:8px;font-size:11.5px;color:var(--muted);text-align:center;border:1px solid var(--border)">
+  Sources : Rocket Lab Press Release Q4 FY2025 (26/02/2026), GlobeNewswire, Motley Fool Earnings Transcript, 247WallSt, Yahoo Finance · Analyse personnelle non professionnelle · Ne constitue pas un conseil en investissement · DYOR
+</div>
+
+</div>
+</body>
+</html>
